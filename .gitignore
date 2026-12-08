@@ -1,0 +1,14 @@
+node_modules/
+dist/
+server/generated/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+.tools/
+.vs/
+.vscode/
+.idea/

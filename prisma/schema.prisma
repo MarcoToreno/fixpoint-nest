@@ -1,0 +1,32 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../server/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Category {
+  id       Int             @id @default(autoincrement())
+  slug     String          @unique
+  name     String
+  services RepairService[]
+}
+
+model RepairService {
+  id              Int      @id @default(autoincrement())
+  code            String   @unique
+  title           String
+  searchTitle     String
+  description     String
+  priceUah        Int
+  durationMinutes Int
+  available       Boolean  @default(true)
+  categoryId      Int
+  category        Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@index([categoryId])
+}
